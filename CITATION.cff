@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Ao utilizar este artefato, cite este repositório e o artigo MininetFed 2.0."
+title: "Distribuição de Label-Flipping sob Dose Controlada: FedAvg e Mediana na MininetFed 2.0"
+type: software
+authors:
+  - family-names: "Teixeira de Aguiar"
+    given-names: "Matheus"
+license: MIT
+repository-code: "https://github.com/matheustxaguiar/mininetfed-label-flipping"
+version: "1.0.0"
+date-released: 2026-11-30

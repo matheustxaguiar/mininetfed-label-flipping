@@ -1,0 +1,92 @@
+{
+  "mode": "smoke",
+  "order_seed": 20261129,
+  "attack_seed": 2026,
+  "data_dir": "<original-workspace>/implementacao/MNIST/prepared/p0-quick-seed42",
+  "runs": [
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "none",
+      "attackers": [],
+      "budget": 0,
+      "run": "smoke-20261130T022255879157Z-00",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "collapse",
+      "attackers": [
+        "client0"
+      ],
+      "budget": 10,
+      "run": "smoke-20261130T022255879157Z-01",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client0"
+      ],
+      "budget": 10,
+      "run": "smoke-20261130T022255879157Z-02",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "random-wrong",
+      "attackers": [
+        "client0"
+      ],
+      "budget": 10,
+      "run": "smoke-20261130T022255879157Z-03",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "none",
+      "attackers": [],
+      "budget": 0,
+      "run": "smoke-20261130T022255879157Z-04",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "collapse",
+      "attackers": [
+        "client0"
+      ],
+      "budget": 10,
+      "run": "smoke-20261130T022255879157Z-05",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client0"
+      ],
+      "budget": 10,
+      "run": "smoke-20261130T022255879157Z-06",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "random-wrong",
+      "attackers": [
+        "client0"
+      ],
+      "budget": 10,
+      "run": "smoke-20261130T022255879157Z-07",
+      "status": "completed"
+    }
+  ]
+}

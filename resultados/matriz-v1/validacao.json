@@ -1,0 +1,9 @@
+{
+  "verified_runs": 42,
+  "rounds_per_run": 25,
+  "total_rounds": 1050,
+  "same_code_and_partitions": true,
+  "test_samples": 10000,
+  "analysis": "Última rodada; estatísticas descritivas, desvio-padrão amostral; sem teste de significância.",
+  "total_before_cleanup_seconds": 2519.759589378955
+}

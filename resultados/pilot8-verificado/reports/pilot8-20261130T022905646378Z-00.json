@@ -1,0 +1,19 @@
+{
+  "aggregation": "fedavg",
+  "global_changed_samples": 0,
+  "final_source_to_target_rate": 0.0,
+  "run": "pilot8-20261130T022905646378Z-00",
+  "rounds": 2,
+  "final_accuracy": 0.8683999999999998,
+  "final_macro_f1": 0.8655818679738403,
+  "first_accuracy": 0.8217999999999999,
+  "first_macro_f1": 0.8162025611284085,
+  "mean_round_seconds": 2.143507957458496,
+  "timing_seconds": {
+    "image_build_or_cache": 0.02456216301652603,
+    "network_setup": 7.355619847017806,
+    "federation_including_node_startup": 7.857833185000345,
+    "total_before_cleanup": 15.247812729998259
+  },
+  "interpretation": "M\u00e9tricas da \u00faltima rodada. Varia\u00e7\u00e3o positiva n\u00e3o \u00e9 garantida em duas rodadas; verificar piloto."
+}

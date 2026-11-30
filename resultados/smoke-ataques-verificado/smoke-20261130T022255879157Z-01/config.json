@@ -1,0 +1,383 @@
+{
+  "status": "completed",
+  "dataset_manifest": {
+    "schema_version": 1,
+    "dataset": "MNIST",
+    "source_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+    "official_source": true,
+    "seed": 42,
+    "n_clients": 4,
+    "distribution": "iid_stratified",
+    "clients": [
+      {
+        "id": "client0",
+        "train_samples": 1000,
+        "test_samples": 250,
+        "train_classes": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "test_classes": [
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "data_sha256": "468fc65b14f921e51e2765c9358134b8235c3b75c4b7a0f2075d79138240da63"
+      },
+      {
+        "id": "client1",
+        "train_samples": 1000,
+        "test_samples": 250,
+        "train_classes": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "test_classes": [
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "data_sha256": "ff76f2f575f8c2b11fd4ae96d6102d7ddb9cf74f3208a633d006007666564410"
+      },
+      {
+        "id": "client2",
+        "train_samples": 1000,
+        "test_samples": 250,
+        "train_classes": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "test_classes": [
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "data_sha256": "baf2492a9d4ebdbcdaf3c54e0531b7f34482c1e72ac5aabd0805ab2e4f079962"
+      },
+      {
+        "id": "client3",
+        "train_samples": 1000,
+        "test_samples": 250,
+        "train_classes": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "test_classes": [
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "data_sha256": "a339ea164f37d470f0cfcf0d23cdcfc292a4ee3ed0272568888e8c9bd8c15cba"
+      }
+    ]
+  },
+  "training": {
+    "seed": 42,
+    "epochs": 1,
+    "batch_size": 128,
+    "learning_rate": 0.05
+  },
+  "rounds": 2,
+  "selection": "all",
+  "aggregation": "fedavg",
+  "client_settings": {
+    "client0": {
+      "attack": "collapse",
+      "attack_seed": 2026,
+      "source_class": 1,
+      "target_class": 7,
+      "poison_count": 10
+    },
+    "client1": {
+      "attack": "none",
+      "attack_seed": 2026,
+      "source_class": 1,
+      "target_class": 7,
+      "poison_count": 0
+    },
+    "client2": {
+      "attack": "none",
+      "attack_seed": 2026,
+      "source_class": 1,
+      "target_class": 7,
+      "poison_count": 0
+    },
+    "client3": {
+      "attack": "none",
+      "attack_seed": 2026,
+      "source_class": 1,
+      "target_class": 7,
+      "poison_count": 0
+    }
+  },
+  "attack_plan": {
+    "attack": "collapse",
+    "attackers": [
+      "client0"
+    ],
+    "global_changed_samples": 10,
+    "global_train_samples": 4000,
+    "global_corruption_rate": 0.0025,
+    "attacker_fraction": 0.25,
+    "clients": {
+      "client0": {
+        "attack": "collapse",
+        "attack_seed": 2026,
+        "client_id": "client0",
+        "source_class": 1,
+        "target_class": 7,
+        "train_samples": 1000,
+        "eligible_samples": 1000,
+        "changed_samples": 10,
+        "local_corruption_rate": 0.01,
+        "counts_before": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "counts_after": [
+          108,
+          99,
+          99,
+          98,
+          100,
+          100,
+          100,
+          99,
+          99,
+          98
+        ],
+        "changed_local_indices": [
+          70,
+          148,
+          155,
+          324,
+          403,
+          473,
+          490,
+          637,
+          705,
+          901
+        ],
+        "labels_before_sha256": "a9345f6f6b5f6e05cd175d3e7a1bd6d82ef0bdfa987d19633e6b7c9e5578472a",
+        "labels_after_sha256": "6baf8f14f1c010772141a668c6d827a38b172268c63db814cf2f8762c034717f",
+        "changed_official_train_indices": [
+          8738,
+          41347,
+          49985,
+          587,
+          12662,
+          51401,
+          20679,
+          29856,
+          41630,
+          42035
+        ]
+      },
+      "client1": {
+        "attack": "none",
+        "attack_seed": 2026,
+        "client_id": "client1",
+        "source_class": 1,
+        "target_class": 7,
+        "train_samples": 1000,
+        "eligible_samples": 0,
+        "changed_samples": 0,
+        "local_corruption_rate": 0.0,
+        "counts_before": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "counts_after": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "changed_local_indices": [],
+        "labels_before_sha256": "8d278b08bdef773b5bea53ff6d0f6677c6b864597b94758005f54fc9ad2a3038",
+        "labels_after_sha256": "8d278b08bdef773b5bea53ff6d0f6677c6b864597b94758005f54fc9ad2a3038",
+        "changed_official_train_indices": []
+      },
+      "client2": {
+        "attack": "none",
+        "attack_seed": 2026,
+        "client_id": "client2",
+        "source_class": 1,
+        "target_class": 7,
+        "train_samples": 1000,
+        "eligible_samples": 0,
+        "changed_samples": 0,
+        "local_corruption_rate": 0.0,
+        "counts_before": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "counts_after": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "changed_local_indices": [],
+        "labels_before_sha256": "5dc3213422d1a2b7bfd58e52686154506f366476bba756b6d2d581147ec6f530",
+        "labels_after_sha256": "5dc3213422d1a2b7bfd58e52686154506f366476bba756b6d2d581147ec6f530",
+        "changed_official_train_indices": []
+      },
+      "client3": {
+        "attack": "none",
+        "attack_seed": 2026,
+        "client_id": "client3",
+        "source_class": 1,
+        "target_class": 7,
+        "train_samples": 1000,
+        "eligible_samples": 0,
+        "changed_samples": 0,
+        "local_corruption_rate": 0.0,
+        "counts_before": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "counts_after": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "changed_local_indices": [],
+        "labels_before_sha256": "30eb1addc99c4c5f0d4ee666c1afc3566beab1b49a0d19cbdb43c4017bdc197e",
+        "labels_after_sha256": "30eb1addc99c4c5f0d4ee666c1afc3566beab1b49a0d19cbdb43c4017bdc197e",
+        "changed_official_train_indices": []
+      }
+    }
+  },
+  "model": "MLP 784-128(ReLU)-10, SGD, cross-entropy, NumPy, CPU",
+  "network": "one standalone OVS switch; no configured link impairment",
+  "host_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "host_platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+  "timing_seconds": {
+    "image_build_or_cache": 0.022720440989360213,
+    "network_setup": 4.346512516000075,
+    "federation_including_node_startup": 9.7087105899991,
+    "total_before_cleanup": 14.081879374978598
+  },
+  "code_sha256": {
+    "client_code/attacks.py": "b03754bad557a2645ef219c5291bf2ee9da9247dc11f6b5fc094fd3fa6a51ef5",
+    "client_code/mnist_client.py": "d19acd8e201e4129af8760000e14356ff4dfbfc96ca1180eb9cd8d10034abb45",
+    "client_code/model.py": "47b7f6afd1a88802c923193fe8d356687f5613cb9cb4702ee06eef70e1d3c086",
+    "server/aggregation.py": "4c5a2f3019af302435a6e773b3b7098aabf0b1ff6196f9a2108ed7081f245eae",
+    "server/mnist_server.py": "3e65286c26968d2b5e2914472e8c7f2c6e5802ca54b486b9d99a2e8fa495aa23",
+    "experiment.py": "c96969c511e3addbd63e916f6b93a9fd36de25c1cd2e04340410ec3ef81e6c8f",
+    "prepare_data.py": "9cec4e315734b0a7af80dcadc8d6eb54ff2a8a80b828c9a44c2efc15a91cceec",
+    "attack_plan.py": "303b97036d8a97c96a54b16c7f309760acfd3e6a27d654bb60772805eb6001cb"
+  }
+}

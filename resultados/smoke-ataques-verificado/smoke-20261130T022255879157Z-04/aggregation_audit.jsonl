@@ -1,0 +1,2 @@
+{"round": 0, "aggregation": "median", "clients": ["client0", "client1", "client2", "client3"], "aggregation_seconds": 0.0532047699962277}
+{"round": 1, "aggregation": "median", "clients": ["client0", "client1", "client2", "client3"], "aggregation_seconds": 0.018615453998791054}

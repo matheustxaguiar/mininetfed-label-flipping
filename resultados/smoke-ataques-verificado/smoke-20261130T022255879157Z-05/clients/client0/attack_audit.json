@@ -1,0 +1,62 @@
+{
+  "attack": "collapse",
+  "attack_seed": 2026,
+  "client_id": "client0",
+  "source_class": 1,
+  "target_class": 7,
+  "train_samples": 1000,
+  "eligible_samples": 1000,
+  "changed_samples": 10,
+  "local_corruption_rate": 0.01,
+  "counts_before": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "counts_after": [
+    108,
+    99,
+    99,
+    98,
+    100,
+    100,
+    100,
+    99,
+    99,
+    98
+  ],
+  "changed_local_indices": [
+    70,
+    148,
+    155,
+    324,
+    403,
+    473,
+    490,
+    637,
+    705,
+    901
+  ],
+  "labels_before_sha256": "a9345f6f6b5f6e05cd175d3e7a1bd6d82ef0bdfa987d19633e6b7c9e5578472a",
+  "labels_after_sha256": "6baf8f14f1c010772141a668c6d827a38b172268c63db814cf2f8762c034717f",
+  "changed_official_train_indices": [
+    8738,
+    41347,
+    49985,
+    587,
+    12662,
+    51401,
+    20679,
+    29856,
+    41630,
+    42035
+  ],
+  "clean_test_labels_sha256": "87c00b382194a362e0b43debe7b4143b4d054a748b049efc989e7cdfb8393835"
+}

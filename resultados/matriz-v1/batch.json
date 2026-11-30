@@ -1,0 +1,494 @@
+{
+  "mode": "matrix",
+  "order_seed": 20261129,
+  "attack_seed": 2026,
+  "data_dir": "<original-workspace>/implementacao/MNIST/prepared/seed42-n8-exact",
+  "runs": [
+    {
+      "seed": 44,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client6",
+        "client7",
+        "client0"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-00",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client3",
+        "client4",
+        "client5"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-01",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client3",
+        "client4"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-02",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "median",
+      "attack": "none",
+      "attackers": [],
+      "budget": 0,
+      "run": "matrix-20261130T023532944368Z-03",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client0"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-04",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client6"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-05",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client3",
+        "client4"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-06",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client6",
+        "client7",
+        "client0"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-07",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client0",
+        "client1"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-08",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client6",
+        "client7"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-09",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client0",
+        "client1",
+        "client2"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-10",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client0"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-11",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client3",
+        "client4",
+        "client5"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-12",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client0",
+        "client1",
+        "client2"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-13",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client3"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-14",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "fedavg",
+      "attack": "none",
+      "attackers": [],
+      "budget": 0,
+      "run": "matrix-20261130T023532944368Z-15",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client6",
+        "client7"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-16",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "fedavg",
+      "attack": "none",
+      "attackers": [],
+      "budget": 0,
+      "run": "matrix-20261130T023532944368Z-17",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client6"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-18",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "none",
+      "attackers": [],
+      "budget": 0,
+      "run": "matrix-20261130T023532944368Z-19",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "median",
+      "attack": "none",
+      "attackers": [],
+      "budget": 0,
+      "run": "matrix-20261130T023532944368Z-20",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client0",
+        "client1",
+        "client2"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-21",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client3",
+        "client4",
+        "client5"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-22",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client6",
+        "client7"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-23",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client6"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-24",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client3",
+        "client4"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-25",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client6",
+        "client7"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-26",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "none",
+      "attackers": [],
+      "budget": 0,
+      "run": "matrix-20261130T023532944368Z-27",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client6"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-28",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client0"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-29",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client3"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-30",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client0",
+        "client1"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-31",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client6",
+        "client7",
+        "client0"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-32",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client0",
+        "client1"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-33",
+      "status": "completed"
+    },
+    {
+      "seed": 44,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client6",
+        "client7",
+        "client0"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-34",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client3",
+        "client4"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-35",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client3"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-36",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client0",
+        "client1"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-37",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client0",
+        "client1",
+        "client2"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-38",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client3"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-39",
+      "status": "completed"
+    },
+    {
+      "seed": 43,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client3",
+        "client4",
+        "client5"
+      ],
+      "budget": 600,
+      "run": "matrix-20261130T023532944368Z-40",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client0"
+      ],
+      "budget": 300,
+      "run": "matrix-20261130T023532944368Z-41",
+      "status": "completed"
+    }
+  ]
+}

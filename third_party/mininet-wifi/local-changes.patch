@@ -1,0 +1,89 @@
+diff --git a/mn_wifi/aviation.py b/mn_wifi/aviation.py
+index d92beaea..53714a52 100644
+--- a/mn_wifi/aviation.py
++++ b/mn_wifi/aviation.py
+@@ -1,7 +1,6 @@
+ import base64
+ import time
+ import json
+-from bitstring import BitArray
+ 
+ 
+ class aviationProtocol(object):
+@@ -35,6 +34,7 @@ def encode_fake(cls, lat, lon):
+ 
+     @classmethod
+     def build_adsb(cls, airCraft, flight, odd_flag=0):
++        from bitstring import BitArray
+ 
+         icao_hex = airCraft.icao_24bit
+         lat = flight.latitude
+@@ -96,4 +96,4 @@ def send_adsc_scapy(cls, airCraft, flight):
+             msg_json = json.dumps(msg)
+             airCraft.pexec(f"echo '{msg_json}' > /tmp/mn-wifi-adsc-{airCraft.name}.log", shell=True)
+         except:
+-            pass
+\ No newline at end of file
++            pass
+diff --git a/mn_wifi/net.py b/mn_wifi/net.py
+index ca2451c0..d715cab9 100644
+--- a/mn_wifi/net.py
++++ b/mn_wifi/net.py
+@@ -22,7 +22,23 @@
+ from mininet.nodelib import NAT
+ from mininet.term import makeTerms
+ from mininet.util import (macColonHex, ipStr, ipParse, ipAdd,
+-                          waitListening, BaseString, fmtBps)
++                          waitListening, BaseString)
++try:
++    from mininet.util import fmtBps
++except ImportError:
++    # Ubuntu 24.04 ships Mininet 2.3.0 without this newer helper.
++    def fmtBps(bps, prefix='', fmt='%.1f %sbits/sec'):
++        bps = float(bps)
++        prefixes = 'kMGTP'
++        if prefix:
++            factor = 1000 ** (prefixes.lower().index(prefix.lower()) + 1)
++        else:
++            factor = 1
++            for exponent, unit in enumerate(prefixes, 1):
++                if bps < 1000 ** exponent:
++                    break
++                prefix, factor = unit, 1000 ** exponent
++        return fmt % (bps / factor, prefix)
+ from six import string_types
+ 
+ from mn_wifi.clean import Cleanup as CleanupWifi
+diff --git a/mn_wifi/telemetry.py b/mn_wifi/telemetry.py
+index aeb8c0d5..cb911817 100644
+--- a/mn_wifi/telemetry.py
++++ b/mn_wifi/telemetry.py
+@@ -16,7 +16,10 @@
+ import numpy as np
+ 
+ import matplotlib
+-matplotlib.use('TkAgg')
++try:
++    matplotlib.use('TkAgg')
++except ImportError:
++    matplotlib.use('Agg')
+ 
+ import matplotlib.pyplot as plt
+ import matplotlib.image as mpimg
+diff --git a/setup.py b/setup.py
+index 2fa1246c..063ec81a 100755
+--- a/setup.py
++++ b/setup.py
+@@ -8,7 +8,11 @@
+ # Get version number from source tree
+ import sys
+ sys.path.append( '.' )
+-from mn_wifi.net import VERSION
++import re
++from pathlib import Path
++VERSION = re.search(r'^VERSION\s*=\s*[\"\x27]([^\"\x27]+)',
++                    Path(__file__).with_name('mn_wifi').joinpath('net.py').read_text(),
++                    re.MULTILINE).group(1)
+ 
+ scripts = [ join( 'bin', filename ) for filename in [ 'mn' ] ]
+ 

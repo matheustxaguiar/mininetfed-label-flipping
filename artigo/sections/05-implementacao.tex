@@ -1,0 +1,47 @@
+\section{Implementação e Ambiente Experimental}
+\label{sec:impl}
+\subsection{Dados, modelo e comunicação}
+O caso de uso MNIST utiliza MininetFed 2.0, Mininet/Containernet, Docker e comunicação MQTT. Um switch OVS conecta broker, servidor e oito clientes. Não foram configurados atraso ou perda artificiais nos enlaces. Os clientes participam integralmente das rodadas e avaliam o modelo global em testes locais limpos, disjuntos, incluindo o cliente atacante. O servidor não consulta a identidade adversária para decidir a agregação.
+
+O arquivo \texttt{prepare\_data.py} verifica o SHA-256 do MNIST oficial e distribui índices por classe sem reposição. O manifesto registra índices, contagens e hashes dos arquivos locais. Preservam-se exatamente 60.000 exemplos de treino e 10.000 de teste. Cada imagem é convertida para 784 entradas normalizadas por 255. A MLP tem 128 unidades ocultas ReLU e dez saídas; usa softmax, entropia cruzada e SGD. O treinamento usa uma época por rodada, lotes 128 e taxa 0,05.
+
+\subsection{Ataques, agregação e rastreabilidade}
+O módulo \texttt{attacks.py} modifica uma cópia dos rótulos de treino, mantendo o arquivo original intacto. \texttt{attack\_plan.py} distribui o orçamento global e verifica elegibilidade e índices únicos antes da rede. Cada cliente registra auditoria efetiva com contagens, índices oficiais alterados e hashes dos rótulos e do teste limpo. Corrupção e embaralhamento de lotes usam fluxos aleatórios independentes.
+
+A mediana é selecionada no método \texttt{aggregate\_model} do servidor e calculada por \texttt{aggregation.py}. Não é uma correção posterior dos resultados. FedAvg conserva sua ponderação por tamanho local. As respostas são ordenadas por ID antes de agregar; pesos repetidos ou de outra rodada são rejeitados. A implementação não classifica participantes como honestos ou maliciosos.
+
+Cada execução possui diretório exclusivo, configuração, hashes do código, curva e checkpoints. Os arquivos \texttt{aggregation\_audit.jsonl} e \texttt{round\_metrics.jsonl} registram regra e participantes realmente usados, tempo de agregação, matriz global de confusão e métricas por rodada. O validador compara plano do host com auditorias dos clientes, integridade dos dados, rodadas, respostas e checkpoints. Falhas são preservadas, e repetições recebem novos IDs.
+
+\subsection{Ambiente registrado}
+Os registros do piloto de 29/11/2026 e os manifestos das 42 execuções documentam o ambiente da Tabela~\ref{tab:ambiente}. A versão do Python é a do orquestrador no host. O NumPy 1.26.4 consta no inventário de pacotes do host; a dependência dos clientes declara \texttt{numpy>=1.26,<3}, sem inventário independente da versão efetiva em cada contêiner. Docker Engine e Open vSwitch foram registrados nos logs da bateria.
+
+\begin{table}[ht]
+\centering\small
+\caption{Hardware e versões apoiados nos registros disponíveis.}
+\label{tab:ambiente}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Item & Registro \\
+\midrule
+Processador & Intel Core i5-1135G7, 4 núcleos e 8 processadores lógicos \\
+Memória do host & 19 GiB apresentados por \texttt{free -h}; não é pico de consumo \\
+Sistema registrado & Linux x86\_64; kernel 7.0.0-34-generic; glibc 2.39 \\
+Python do host & 3.12.3 \\
+NumPy do host & 1.26.4 \\
+Mininet / MininetFed & 2.3.0 / 2.0 no inventário do host \\
+Docker Engine & 29.8.1 \\
+Open vSwitch & 3.3.9 \\
+MQTT no host & paho-mqtt 1.6.1 no inventário \\
+Execução numérica & CPU; OPENBLAS\_NUM\_THREADS=1; OMP\_NUM\_THREADS=1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O nome e a versão da distribuição Linux não foram capturados no manifesto da matriz; por isso, não se infere uma versão específica do Linux Mint a partir do kernel. A memória da tabela é a capacidade visível no registro, não uma medição de uso máximo. O pico de memória durante as execuções não foi instrumentado e não é apresentado como resultado. Essas limitações de inventário restringem a caracterização de recursos e a reprodução numérica estrita, sem substituir os registros de código e de dados disponíveis.
+
+\subsection{Validação funcional}
+Vinte e seis testes locais passaram, incluindo transformação simultânea do colapso, elegibilidade e dose, reprodutibilidade, doses aninhadas e medianas conhecidas para número par ou ímpar de modelos. O teste de despacho do servidor distingue numericamente FedAvg e mediana. Testes de dois ciclos de treino e agregação cobrem os três ataques em ambos os agregadores com dados artificiais, sem comunicação MQTT; são validação de software.
+
+Separadamente, o smoke em rede concluiu oito execuções de duas rodadas com quatro clientes e dados reduzidos. O piloto com oito clientes concluiu controles e ataque direcionado nos dois agregadores com MNIST completo. O piloto honesto anterior de dez rodadas atingiu 92,84\% de acurácia, mas não integra as médias científicas. A matriz principal de 42 execuções foi concluída e revalidada; seus resultados são apresentados na seção seguinte.
+
+As correções operacionais incluíram repetição do registro MQTT até confirmação, tratamento idempotente de registros duplicados e redistribuição de cotas para preservar o total solicitado no particionamento de classes desequilibradas. Testes de regressão verificam esses comportamentos. Nenhum resultado do exemplo EHMS ou de outros artigos foi reutilizado como medição MNIST própria.

@@ -1,0 +1,33 @@
+\section{Fundamentação Teórica}
+\label{sec:fundamentos}
+\subsection{Treinamento federado e agregação}
+Seja $w^{(t)}$ o vetor do modelo global no início da rodada $t$, e $w_i^{(t+1)}$ o modelo obtido pelo cliente $i$ após treinamento local a partir desse vetor. Para clientes selecionados $S_t$ e contagens de treinamento $n_i$, a média ponderada de modelos é
+\begin{equation}
+ w^{(t+1)}=\sum_{i\in S_t}\frac{n_i}{\sum_{j\in S_t}n_j}w_i^{(t+1)}.
+\end{equation}
+O número de épocas locais, a ordem dos lotes e a taxa de aprendizado afetam as atualizações. Por isso, devem permanecer iguais entre condições pareadas~\cite{mcmahan2017}.
+
+A mediana por coordenada substitui a média por uma estatística robusta calculada separadamente para cada posição do vetor:
+\begin{equation}
+ w_k^{(t+1)}=\operatorname{mediana}\{w_{i,k}^{(t+1)}:i\in S_t\}.
+\end{equation}
+Para quatro clientes, a implementação proposta usa a média dos dois valores centrais ordenados em cada coordenada. Todos partem do mesmo modelo global; assim, aplicar a mediana aos modelos equivale a aplicá-la aos deltas e somar o modelo inicial. A mediana não é ponderada por $n_i$. Como as partições são aproximadamente equilibradas, essa diferença será pequena, mas ainda deve ser documentada.
+
+Yin et al.~\cite{yin2018} analisam mediana e média aparada em otimização distribuída robusta. Aqui, a operação é adaptada à agregação de modelos após treinamento local. As garantias daquele trabalho não são automaticamente transferidas para esta configuração de rede neural e múltiplos passos locais. O desempenho deve ser medido, inclusive no controle sem ataque.
+
+\subsection{Envenenamento e unidade de agregação}
+No envenenamento de dados, o adversário altera os exemplos ou rótulos de treinamento. No envenenamento direto do modelo, modifica a atualização enviada ao servidor. O label-flipping deste estudo pertence ao primeiro caso: as imagens permanecem iguais e os parâmetros enviados resultam de treinamento sobre rótulos incorretos~\cite{tolpegin2020,jiang2023}. Um ataque direcionado procura aumentar a confusão de uma classe de origem com uma classe de destino; não exige necessariamente um gatilho visual.
+
+Coordenação entre participantes e criação de identidades são condições distintas. Um adversário Sybil pode introduzir identidades que ampliam sua influência~\cite{fung2020}. Comprometer clientes preexistentes pode, por outro lado, manter fixos o número total de participantes e suas partições de dados. A comparação precisa explicitar se os exemplos são disjuntos ou duplicados entre clientes, além das contagens de corrupção.
+
+Lavaur et al.~\cite{lavaur2025} discutem a relação entre taxa local e proporção de atacantes. Para dados desbalanceados ou ataque direcionado, é necessário informar a fração de alterações tanto em relação a todos os exemplos quanto em relação à classe de origem elegível. Quantidades iguais de alterações também não garantem atualizações iguais, pois o treinamento local e a agregação operam por participante.
+
+\subsection{Modelo de ameaça}
+O adversário controla os rótulos de treinamento de um cliente fixo e conhece a regra de corrupção configurada. Os exemplos de teste, suas classes e as contagens de amostras permanecem íntegros. Não são considerados ataques de amplificação dos pesos, falsificação de métricas, identidades adicionais, adulteração do servidor ou comprometimento do broker. Os quatro clientes executam o protocolo, e o atacante envia os parâmetros obtidos de seu próprio treinamento com rótulos corrompidos.
+
+A proporção de adversários é $a=m/N$, onde $m$ é o número de clientes comprometidos e $N$ o total. A taxa efetiva de corrupção de um cliente é $q_i=|\{j:\widetilde y_{ij}\ne y_{ij}\}|/n_i$. A taxa global $q$ soma os exemplos alterados de todos os clientes e divide pelo total de treinamento. Reportar apenas $a$ oculta diferenças de intensidade entre ataques.
+
+\subsection{Dados de teste e medidas de impacto}
+As matrizes de confusão locais são somadas para formar uma matriz global $C$, na qual $C_{uv}$ conta exemplos de classe verdadeira $u$ classificados como $v$. A acurácia é $\sum_u C_{uu}/\sum_{uv}C_{uv}$. O F1 macro é a média não ponderada do F1 das dez classes, atribuindo zero quando o denominador não permite seu cálculo. Essa convenção deve ser idêntica em todas as condições.
+
+Para a substituição direcionada $s\rightarrow d$, a taxa de confusão alvo é $C_{sd}/\sum_v C_{sv}$. Também será medida a mesma taxa no controle limpo, pois parte dessa confusão pode ocorrer naturalmente. A diferença entre ataque e controle ajuda a separar erro preexistente de erro associado ao envenenamento. Nenhuma dessas medidas, isoladamente, identifica o cliente atacante. A avaliação conjunta de utilidade global, classe de origem e sucesso do ataque também aparece nas defesas específicas~\cite{jebreel2022,shen2024}.

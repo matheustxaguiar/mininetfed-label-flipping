@@ -1,0 +1,74 @@
+\section{Resultados e Discussão}
+\label{sec:resultados}
+\subsection{Execuções concluídas e integridade}
+A matriz v1 foi concluída em 30/11/2026: 42 execuções de 25 rodadas, totalizando 1.050 rodadas. Todas passaram pela revalidação de doses, identidades, teste limpo, rodadas, respostas e checkpoints. Os hashes de código e de partição foram iguais entre as condições. Os resultados desta seção são da última rodada; não foram escolhidos pelo melhor F1 observado no teste.
+
+Os testes de funcionamento e pilotos foram preservados separadamente e não entram nas médias desta matriz. Não foram incorporados números de outros datasets ou do artigo-base. Os arquivos brutos e as diferenças pareadas são processados por \texttt{analisar\_matriz.py}; os CSVs incluem valores por execução, curvas, métricas por classe e resumo por condição.
+
+\subsection{Utilidade e erros direcionados}
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Última rodada: média e desvio-padrão amostral de três repetições. Dose é o total global; $\Delta$ compara acurácia com controle limpo pareado.}
+\label{tab:resultados}
+\begin{tabular}{llrrrr}
+\toprule
+Agregador & Dose/$m$ & Acurácia (\%) & F1 macro & $1\to7$ (\%) & $\Delta$ (p.p.) \\
+\midrule
+FedAvg & 0/0 & $93.3200\pm0.0520$ & 0.932378 & 0.1468 & +0.0000 \\
+FedAvg & 300/1 & $93.3100\pm0.0361$ & 0.932266 & 0.1762 & -0.0100 \\
+FedAvg & 300/2 & $93.3133\pm0.0404$ & 0.932307 & 0.1762 & -0.0067 \\
+FedAvg & 300/3 & $93.2967\pm0.0451$ & 0.932153 & 0.1762 & -0.0233 \\
+FedAvg & 600/1 & $93.2900\pm0.0361$ & 0.932078 & 0.1762 & -0.0300 \\
+FedAvg & 600/2 & $93.2867\pm0.0153$ & 0.932051 & 0.1762 & -0.0333 \\
+FedAvg & 600/3 & $93.2633\pm0.0058$ & 0.931807 & 0.1762 & -0.0567 \\
+Mediana & 0/0 & $93.3133\pm0.1021$ & 0.932324 & 0.1762 & +0.0000 \\
+Mediana & 300/1 & $93.2900\pm0.0265$ & 0.932089 & 0.1762 & -0.0233 \\
+Mediana & 300/2 & $93.3233\pm0.0874$ & 0.932426 & 0.1762 & +0.0100 \\
+Mediana & 300/3 & $93.3000\pm0.0755$ & 0.932185 & 0.1762 & -0.0133 \\
+Mediana & 600/1 & $93.3033\pm0.0306$ & 0.932219 & 0.1762 & -0.0100 \\
+Mediana & 600/2 & $93.3300\pm0.0700$ & 0.932495 & 0.1762 & +0.0167 \\
+Mediana & 600/3 & $93.2967\pm0.0929$ & 0.932146 & 0.1762 & -0.0167 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A Tabela~\ref{tab:resultados} mostra acurácia média limpa de 93,3200\% no FedAvg e 93,3133\% na mediana. Nos cenários atacados, as médias variaram de 93,2633\% a 93,3300\%. A maior redução média contra controle limpo pareado ocorreu no FedAvg com dose 600 distribuída entre três adversários: $-0,0567$ ponto percentual, com F1 macro médio de 0,931807 contra 0,932378 no controle. O efeito é pequeno neste regime; não se observou colapso da classificação. A redução de 0,0567 ponto percentual é uma diferença absoluta, não uma queda de 5,67\%. Ela equivale, em média, a aproximadamente 5,67 erros adicionais por teste de 10.000 exemplos nas três repetições dessa condição.
+
+Em todas as 36 execuções atacadas, a taxa final de confusão $1\rightarrow7$ foi $2/1135$, aproximadamente 0,1762\%. Nos controles, foram um ou dois erros no FedAvg e dois na mediana. O FedAvg limpo apresentou média de 0,1468\% de confusão alvo; o incremento médio nas condições atacadas foi aproximadamente 0,0294 ponto percentual, equivalente a um terço de erro adicional por repetição. Na mediana, controle e ataques tiveram a mesma taxa final. Essas comparações descrevem contagens pequenas e não estabelecem significância estatística. A taxa baixa não decorre de ausência de alteração de rótulos: as auditorias confirmaram 300 ou 600 modificações efetivas nos clientes designados. Contudo, aplicar corrupção não assegura que o modelo global execute a confusão desejada em dados de teste limpos.
+
+O recall médio da classe 1 no FedAvg passou de 97,9442\% no controle para 97,7974\% com dose 600, em cada distribuição de atacantes. A redução de cerca de 0,147 ponto percentual indica efeito localizado pequeno, mesmo sem grande alteração da taxa direcionada. Nas condições da mediana, o recall dessa classe ficou próximo ao controle. Acurácia global, recall de origem e confusão alvo são, portanto, medidas complementares.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/efeito-dose.pdf}
+\caption{Diferença de acurácia de ataque menos controle limpo pareado. Pontos: média; barras: desvio-padrão amostral das três diferenças, não intervalo de confiança. Escala em pontos percentuais.}
+\label{fig:dose}
+\end{figure}
+
+\subsection{Distribuição do ataque e comparação de agregadores}
+Sob dose 600, o FedAvg apresentou perdas médias de 0,0300, 0,0333 e 0,0567 ponto percentual para um, dois e três adversários. Essa ordenação é descritiva e não demonstra uma lei geral de concentração: as diferenças são pequenas, há três repetições e a redistribuição muda os exemplos individuais expostos. Com dose 300, a ordenação tampouco é estritamente monotônica.
+
+Na mediana, as diferenças contra controle variaram de $-0,0233$ a $+0,0167$ ponto percentual. Ganhos pequenos em condições atacadas não significam que o ataque melhore o aprendizado; devem ser considerados em relação à dispersão observada. A Figura~\ref{fig:dose} explicita a escala e a variabilidade, evitando transformar casas decimais em alegação de eficácia.
+
+Não se estabeleceu superioridade uniforme da mediana em todas as condições e métricas. Sua utilidade sem ataque é semelhante à do FedAvg; como o próprio FedAvg apresentou pouca degradação, este regime tem capacidade limitada para evidenciar benefício adicional de uma defesa. Embora algumas médias com dose 600 favoreçam a mediana, os erros direcionados são idênticos entre agregadores nos cenários atacados, e a utilidade global é próxima. Não foram realizados testes de equivalência ou demonstrações de significância; ausência de efeito grande não prova equivalência, robustez universal ou ausência de risco.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/curvas-matriz.pdf}
+\caption{F1 macro médio por rodada: controles e condições com um ou três adversários, selecionadas pelo desenho experimental. Curvas representam médias de três repetições; sem faixas de confiança. Resultados com dois adversários também estão nos CSVs e na tabela.}
+\label{fig:curvas}
+\end{figure}
+
+\subsection{Custo e interpretação}
+A soma dos tempos de execução antes da limpeza foi aproximadamente 42,0 minutos. Esse valor não é o tempo de parede completo da bateria: exclui limpeza, intervalos de validação e outros custos do launcher. A duração média por rodada foi 2,074 s com FedAvg e 2,056 s com mediana. A proximidade dos valores não permite atribuir vantagem computacional à mediana, pois temporizadores do protocolo, inicialização e carga da máquina também influenciam a medição. Pico de memória não foi medido.
+
+O principal achado é negativo para a hipótese de degradação expressiva neste orçamento: alterar a distribuição de 300 ou 600 rótulos entre clientes não produziu grande perda nas métricas finais. As doses de 300 e 600 são 0,5\% e 1\% do treino total, mas correspondem a 4,45\% e 8,90\% dos 6.742 exemplos de treinamento originalmente da classe 1. A fração local da classe de origem também varia com a concentração do ataque. Portanto, descrever o regime apenas pela fração global oculta parte da ameaça. A partição IID, a participação integral e as doses delimitam a interpretação. São condições possivelmente associadas ao efeito pequeno, mas o desenho não isola qual mecanismo o explica. Não se deve elevar retrospectivamente a dose para substituir esse resultado por outro mais favorável à hipótese; uma nova configuração exige uma extensão exploratória explicitamente separada.
+
+\subsection{Ameaças à validade}
+\textbf{Validade interna.} Mantiveram-se código, partição, rodadas e hiperparâmetros. Fluxos aleatórios de ataque e lotes são separados, e doses foram conferidas. Distribuir o orçamento entre partições disjuntas muda a identidade dos exemplos alterados; fixar contagem não controla integralmente sua composição. A análise usa a última rodada, evitando seleção pelo melhor teste.
+
+\textbf{Validade de construção.} Acurácia global pode ocultar degradação localizada, razão para incluir recall da origem e confusão alvo. A taxa $1\rightarrow7$ inclui todos os testes da classe 1, sem condicionar ao acerto de controle limpo. Mediana não é detector de adversários nem oferece garantia de privacidade.
+
+\textbf{Validade externa.} Oito clientes, MNIST, MLP e uma partição IID não representam tarefas complexas ou distribuições não-IID. Doses de 0,5\% e 1\% do treino não permitem inferir comportamento em outros regimes. Collapse e random-wrong foram testados funcionalmente, mas sua eficácia não foi comparada na matriz principal: os resultados científicos desta seção são somente para $1\rightarrow7$. A rede não tem perda ou atraso artificial configurados; não se avalia resiliência a comunicação adversa nem superioridade da ferramenta 2.0 sobre 1.0.
+
+\textbf{Validade estatística e de execução.} São apenas três repetições. A rotação de identidade adversária acompanha a semente, combinando variações de treinamento e composição dos atacantes; a partição não varia. A ordem foi aleatorizada antes das execuções. Versões de bibliotecas, temporizadores e carga do notebook limitam conclusões sobre tempo e diferenças numéricas pequenas.

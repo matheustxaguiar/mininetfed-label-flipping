@@ -1,0 +1,24 @@
+{
+  "sources": [
+    "implementacao/logs/ambiente-20261129T162202-256633.txt",
+    "implementacao/logs/ataques-matrix-20261129T233530-350947.log",
+    "implementacao/MNIST/runs/matrix-20261130T023532944368Z-*/config.json"
+  ],
+  "cpu": "Intel Core i5-1135G7",
+  "physical_cores": 4,
+  "logical_processors": 8,
+  "host_memory_reported": "19Gi (free -h)",
+  "host_python": "3.12.3",
+  "host_numpy": "1.26.4",
+  "host_kernel": "7.0.0-34-generic",
+  "host_glibc": "2.39",
+  "docker_engine": "29.8.1",
+  "ovs": "3.3.9",
+  "host_mininet": "2.3.0",
+  "host_mininetfed": "2.0",
+  "host_paho_mqtt": "1.6.1",
+  "peak_memory_measured": false,
+  "container_numpy_version_independently_recorded": false,
+  "container_numpy_requirement": ">=1.26,<3",
+  "distribution_version_captured": false
+}

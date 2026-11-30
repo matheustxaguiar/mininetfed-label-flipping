@@ -1,0 +1,108 @@
+diff --git a/mininetfed/sim/net.py b/mininetfed/sim/net.py
+index 1276798..b0e91f0 100644
+--- a/mininetfed/sim/net.py
++++ b/mininetfed/sim/net.py
+@@ -1,4 +1,4 @@
+-from time import sleep
++from time import sleep, monotonic
+ 
+ from containernet.net import Containernet
+ 
+@@ -31,6 +31,23 @@ class MininetFed(Containernet):
+         self.broker.run()
+         broker_address = self.broker.IP(intf=f"{self.broker_name}-eth0")
+ 
++        # Starting xterm is asynchronous: wait until Mosquitto is listening.
++        deadline = monotonic() + 30
++        while True:
++            probe = self.broker.cmd(
++                "python3 -c \"import socket; "
++                "s=socket.create_connection(('127.0.0.1',1883),1); "
++                "s.close(); print('BROKER_READY')\" 2>/dev/null"
++            )
++            if "BROKER_READY" in probe:
++                break
++            if monotonic() >= deadline:
++                raise RuntimeError(
++                    "Broker MQTT não ficou disponível em 30s. "
++                    "Consulte broker_output/err.txt e mosquitto.log."
++                )
++            sleep(0.2)
++
+         done_files = []
+         for node in self.nodes:
+             done_files.append(node.run(broker_addr=broker_address))
+@@ -40,6 +57,10 @@ class MininetFed(Containernet):
+             while not done.exists():
+                 sleep(1)
+ 
++        failures = [str(done.parent / 'err.txt') for done in done_files
++                    if done.read_text().strip() != '0']
+         # exclui os arquivos
+         for done in done_files:
+             done.unlink(missing_ok=True)
++        if failures:
++            raise RuntimeError("Nós federados falharam. Consulte: " + ", ".join(failures))
+diff --git a/mininetfed/sim/nodes.py b/mininetfed/sim/nodes.py
+index cb783f5..06968c0 100644
+--- a/mininetfed/sim/nodes.py
++++ b/mininetfed/sim/nodes.py
+@@ -62,7 +62,7 @@ class FedClientNode(DockerFedNode):
+             f"--node_folder {DOCKER_NODE_FOLDER} "
+             f"--node_args-json {args_json} "
+             f"2> {DOCKER_NODE_FOLDER}/err.txt; "
+-            f"echo DONE > {shlex.quote(done_file)}; "
++            f"echo $? > {shlex.quote(done_file)}; "
+             "exec bash"
+         )
+ 
+@@ -114,7 +114,7 @@ class FedServerNode(DockerFedNode):
+             f"--node_folder {DOCKER_NODE_FOLDER} "
+             f"--node_args-json {args_json} "
+             f"2> {DOCKER_NODE_FOLDER}/err.txt; "
+-            f"echo DONE > {shlex.quote(done_file)}; "
++            f"echo $? > {shlex.quote(done_file)}; "
+             "exec bash"
+         )
+ 
+diff --git a/mininetfed/sim/util/docker_utils.py b/mininetfed/sim/util/docker_utils.py
+index e84f7c6..a0ffd9e 100644
+--- a/mininetfed/sim/util/docker_utils.py
++++ b/mininetfed/sim/util/docker_utils.py
+@@ -379,9 +379,14 @@ if __name__ == "__main__":
+ 
+     client = docker.from_env()
+ 
+-    # Se já existe, você pode escolher usar labels aqui também.
+-    if _image_exists(client, tag):
+-        print(f"[skip] '{tag}' já existe.")
++    desired_labels = {
++        "mininetfed.sha256": fed_sha,
++        "exec.sha256": exec_sha,
++        "build.tool": "docker-py",
++    }
++    # Older broker images may not contain the node executor at all.
++    if _image_labels_match(client, tag, desired_labels):
++        print(f"[skip] '{tag}' já está atualizada.")
+         return {"tag": tag, "action": "skipped"}
+ 
+     dockerfile = textwrap.dedent(f"""\
+@@ -470,4 +475,4 @@ if __name__ == "__main__":
+         image = client.images.get(tag)
+ 
+     print(f"\n[ok] Imagem '{tag}' criada.")
+-    return {"tag": tag, "action": "created"}
+\ No newline at end of file
++    return {"tag": tag, "action": "created"}
+diff --git a/setup.py b/setup.py
+index fc9c08e..58cd42a 100644
+--- a/setup.py
++++ b/setup.py
+@@ -7,6 +7,7 @@ setup(
+     description="MininetFed",
+     package_dir={"": "."},
+     packages=[
++        "mininetfed",
+         "mininetfed.core",
+         "mininetfed.core.client_acceptors",
+         "mininetfed.core.client_selectors",

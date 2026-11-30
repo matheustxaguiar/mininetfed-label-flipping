@@ -1,0 +1,39 @@
+\section{Metodologia Experimental}
+\label{sec:metodo}
+\subsection{Orçamento global e distribuição da corrupção}
+O protocolo v1 mantém oito clientes fixos, todos participantes em todas as rodadas. O conjunto oficial MNIST tem 60.000 exemplos de treinamento e 10.000 de teste, divididos em partições IID estratificadas e disjuntas com semente 42. A configuração foi preparada antes dos resultados com ataques; sua viabilidade operacional com oito nós foi confirmada no piloto de rede.
+
+O ataque principal converte apenas rótulos originalmente iguais a 1 em 7. Os demais rótulos permanecem intactos. O orçamento global $B$ é 300 ou 600 exemplos únicos, respectivamente 0,5\% ou 1\% do treinamento total. O número de adversários $m$ é 1, 2 ou 3: as frações são 12,5\%, 25\% e 37,5\%, todas inferiores à metade dos clientes. Divide-se $B$ tão igualmente quanto possível entre os adversários; em cada um, escolhem-se apenas exemplos elegíveis sem reposição. Doses inviáveis geram erro antes de criar a rede, sem truncamento silencioso.
+
+O vetor corrompido é fixo durante a execução. A semente do ataque é 2026 e utiliza fluxo independente do embaralhamento dos lotes. Para um mesmo cliente, doses menores usam prefixos da mesma permutação dos elegíveis, garantindo subconjuntos aninhados. Contudo, distribuir o orçamento entre clientes com dados disjuntos altera os exemplos individuais selecionados. O controle iguala contagem e regra de corrupção, não preserva a identidade de todos os exemplos nem elimina toda variação de composição.
+
+As regras adicionais disponíveis são \textit{collapse}, com transformação simultânea de 0 em 1 e dos demais rótulos em 0, e \textit{random-wrong}, que adiciona um deslocamento uniforme de 1 a 9 módulo 10 ao rótulo original. Elas integram o teste funcional, não a matriz científica v1. O arquivo de dados permanece intacto; somente uma cópia dos rótulos de treino em memória é modificada.
+
+\subsection{Matriz, repetições e orçamento de treinamento}
+\begin{table}[ht]
+\centering\small
+\caption{Matriz v1 executada: 42 condições completas.}
+\begin{tabular}{llll}
+\toprule
+Condição & Dose global & Adversários & Execuções \\
+\midrule
+Controle limpo & 0 & 0/8 & $2\times3=6$ \\
+Targeted $1\rightarrow7$ & 300; 600 & 1/8; 2/8; 3/8 & $2\times3\times2\times3=36$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os fatores são agregador (FedAvg ou mediana), dose e número de adversários. Cada condição usa as sementes de treinamento 42, 43 e 44. O orçamento é 25 rodadas, uma época local, lotes 128 e taxa 0,05. O modelo é MLP 784--128--10, com ReLU, entropia cruzada e SGD. A avaliação principal usa a última rodada, sem parada antecipada por melhora ou deterioração. O checkpoint de melhor F1 no teste é diagnóstico e não seleciona o resultado principal.
+
+Os IDs adversários são definidos antes das execuções: para semente $s$, o deslocamento é $3(s-42)$; selecionam-se os $m$ IDs consecutivos a partir desse deslocamento, módulo oito. A mesma escolha é usada nos dois agregadores e nas duas doses. A ordem das 42 condições é embaralhada com semente 20261129 e registrada. A dispersão entre repetições inclui tanto treinamento quanto rotação de identidades; não mede partições independentes nem isola exclusivamente a aleatoriedade do treinamento. Três repetições sustentam análise descritiva modesta.
+
+Antes da matriz, o \textit{smoke} executa duas rodadas com quatro clientes e dados reduzidos, cobrindo três ataques e controle nos dois agregadores. O \textit{pilot8} executa controles e targeted de dose 600 distribuída entre três adversários, com oito clientes e conjunto completo, por duas rodadas. Se oito nós forem inviáveis, o protocolo deverá ser revisado e documentado antes da comparação principal, sem escolher escopo com base na eficácia observada.
+
+\subsection{Desfechos, agregação e análise}
+A avaliação usa a união dos testes locais limpos e disjuntos, incluindo o do cliente atacante, que segue o protocolo de medição. Somam-se matrizes de confusão de dimensão $10\times10$ para obter métricas globais. O servidor de agregação não consulta rótulos ou identidades de atacantes para decidir pesos.
+
+Para cada condição, reportar acurácia, F1 macro e taxa de confusão $1\rightarrow7$ na última rodada, além de recall e F1 por classe. A taxa é $C_{1,7}/\sum_j C_{1,j}$ e inclui todos os exemplos de teste da classe de origem; não é condicionada ao acerto de um modelo limpo. Reportar também sua diferença para o controle limpo pareado, evitando atribuir ao ataque erros já existentes. Maior resistência ao ataque deve ser discutida junto da utilidade global e da classe de origem.
+
+A mediana é calculada por coordenada dos modelos locais completos, com um voto por cliente. Para número par de clientes, usa a média dos dois valores centrais. FedAvg mantém ponderação pelo número de exemplos locais; os tamanhos são próximos, mas não necessariamente idênticos. A mediana não detecta nem identifica adversários. Garantias de otimização distribuída sob hipóteses próprias~\cite{yin2018} não são automaticamente transferidas para este treinamento com passos locais.
+
+A análise prevista utiliza médias e desvios-padrão amostrais entre três repetições, diferenças pareadas contra o controle limpo e diferenças entre agregadores. Curvas, matrizes e métricas por classe complementam os valores finais. Preservar falhas e repetições com IDs distintos, sem excluir resultados desfavoráveis. Registrar tempo de rede, treinamento incluindo inicialização e agregação por rodada; medir pico de memória caso usado no relato. Não apresentar testes artificiais ou smoke como resultados científicos da matriz.

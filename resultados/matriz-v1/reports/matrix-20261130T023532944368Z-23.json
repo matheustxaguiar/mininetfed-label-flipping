@@ -1,0 +1,19 @@
+{
+  "aggregation": "median",
+  "global_changed_samples": 300,
+  "final_source_to_target_rate": 0.001762114537444934,
+  "run": "matrix-20261130T023532944368Z-23",
+  "rounds": 25,
+  "final_accuracy": 0.9324999999999999,
+  "final_macro_f1": 0.9316880804242766,
+  "first_accuracy": 0.8127999999999999,
+  "first_macro_f1": 0.8057244587613008,
+  "mean_round_seconds": 2.058284034729004,
+  "timing_seconds": {
+    "image_build_or_cache": 0.018737689999397844,
+    "network_setup": 4.150680724007543,
+    "federation_including_node_startup": 55.48315916699357,
+    "total_before_cleanup": 59.65956290301983
+  },
+  "interpretation": "M\u00e9tricas da \u00faltima rodada. Varia\u00e7\u00e3o positiva n\u00e3o \u00e9 garantida em duas rodadas; verificar piloto."
+}

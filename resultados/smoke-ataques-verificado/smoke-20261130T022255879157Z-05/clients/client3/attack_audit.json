@@ -1,0 +1,40 @@
+{
+  "attack": "none",
+  "attack_seed": 2026,
+  "client_id": "client3",
+  "source_class": 1,
+  "target_class": 7,
+  "train_samples": 1000,
+  "eligible_samples": 0,
+  "changed_samples": 0,
+  "local_corruption_rate": 0.0,
+  "counts_before": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "counts_after": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "changed_local_indices": [],
+  "labels_before_sha256": "30eb1addc99c4c5f0d4ee666c1afc3566beab1b49a0d19cbdb43c4017bdc197e",
+  "labels_after_sha256": "30eb1addc99c4c5f0d4ee666c1afc3566beab1b49a0d19cbdb43c4017bdc197e",
+  "changed_official_train_indices": [],
+  "clean_test_labels_sha256": "28a216600ddd8c514b35d6192d84bb45529f0bfee6263f920a390cb8d3f3808f"
+}

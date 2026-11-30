@@ -1,0 +1,28 @@
+diff --git a/setup.py b/setup.py
+index ed6a4d4..202d40d 100755
+--- a/setup.py
++++ b/setup.py
+@@ -8,7 +8,12 @@
+ # Get version number from source tree
+ import sys
+ sys.path.append( '.' )
+-from containernet.net import CONTAINERNET_VERSION
++import re
++from pathlib import Path
++CONTAINERNET_VERSION = re.search(
++    r'^CONTAINERNET_VERSION\s*=\s*[\"\x27]([^\"\x27]+)',
++    Path(__file__).with_name('containernet').joinpath('net.py').read_text(),
++    re.MULTILINE).group(1)
+ 
+ scripts = [ join( 'bin', filename ) for filename in [ 'mn' ] ]
+ 
+@@ -20,8 +25,7 @@
+     description='Mininet fork that adds Container support.',
+     author='Manuel Peuster',
+     author_email='manuel.peuster@upb.de',
+-    packages=[ 'containernet', 'containernet.examples', 'mininet-wifi.mininet.mininet',
+-               'mininet-wifi.mn_wifi'],
++    packages=[ 'containernet' ],
+     long_description="""
+         Mininet is a network emulator which uses lightweight
+         virtualization to create virtual networks for rapid

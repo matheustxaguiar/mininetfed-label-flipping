@@ -1,0 +1,12 @@
+{
+  "status": "prepared_locally",
+  "owner": "matheustxaguiar",
+  "repository": "mininetfed-label-flipping",
+  "tests_passed": 26,
+  "published_confusion_matrices_recomputed": 1050,
+  "published_runs_checked": 42,
+  "portable_vendor_imports_checked": true,
+  "clean_os_installation_executed": false,
+  "full_network_rerun_from_public_folder_executed": false,
+  "note": "Verificações locais de software e de estatísticas. Reexecução completa em outra máquina não foi feita."
+}

@@ -1,0 +1,52 @@
+{
+  "mode": "pilot8",
+  "order_seed": 20261129,
+  "attack_seed": 2026,
+  "data_dir": "<original-workspace>/implementacao/MNIST/prepared/seed42-n8-exact",
+  "runs": [
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "none",
+      "attackers": [],
+      "budget": 0,
+      "run": "pilot8-20261130T022905646378Z-00",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "fedavg",
+      "attack": "targeted",
+      "attackers": [
+        "client0",
+        "client1",
+        "client2"
+      ],
+      "budget": 600,
+      "run": "pilot8-20261130T022905646378Z-01",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "none",
+      "attackers": [],
+      "budget": 0,
+      "run": "pilot8-20261130T022905646378Z-02",
+      "status": "completed"
+    },
+    {
+      "seed": 42,
+      "aggregation": "median",
+      "attack": "targeted",
+      "attackers": [
+        "client0",
+        "client1",
+        "client2"
+      ],
+      "budget": 600,
+      "run": "pilot8-20261130T022905646378Z-03",
+      "status": "completed"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"round": 0, "aggregation": "fedavg", "clients": ["client0", "client1", "client2", "client3"], "aggregation_seconds": 0.009751106990734115}
+{"round": 1, "aggregation": "fedavg", "clients": ["client0", "client1", "client2", "client3"], "aggregation_seconds": 0.0045825990091543645}
