@@ -14,3 +14,5 @@ else
  echo 'Instale Tectonic ou TeX Live/pdflatex e BibTeX. O PDF já compilado está em pdf/.'; exit 1
 fi
 cp "$ROOT/pdf/main.pdf" "$ROOT/pdf/Artigo_MininetFed2_Rascunho.pdf"
+
+cp "$ROOT/pdf/main.pdf" "$ROOT/pdf/Artigo_MininetFed2_Atualizado.pdf"

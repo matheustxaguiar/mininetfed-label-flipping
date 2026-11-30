@@ -11,7 +11,7 @@ if [[ ! -d .git ]]; then git init -b main; fi
 git config user.name 'Matheus Teixeira de Aguiar'
 git config user.email 'matheustxaguiar@users.noreply.github.com'
 python3 scripts/verificar_publicacao.py
-git add README.md LICENSE THIRD_PARTY_NOTICES.md CITATION.cff .gitignore requirements.txt requirements-analysis.txt scripts docs implementacao artigo pdf resultados third_party
+git add README.md LICENSE THIRD_PARTY_NOTICES.md CITATION.cff .gitignore requirements.txt requirements-analysis.txt requirements-docs.txt scripts docs implementacao artigo pdf resultados third_party
 if ! git diff --cached --quiet; then
  git commit -m 'Publica estudo reprodutível de label-flipping na MininetFed 2.0'
 fi

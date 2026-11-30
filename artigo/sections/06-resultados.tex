@@ -1,7 +1,7 @@
 \section{Resultados e Discussão}
 \label{sec:resultados}
 \subsection{Execuções concluídas e integridade}
-A matriz v1 foi concluída em 30/11/2026: 42 execuções de 25 rodadas, totalizando 1.050 rodadas. Todas passaram pela revalidação de doses, identidades, teste limpo, rodadas, respostas e checkpoints. Os hashes de código e de partição foram iguais entre as condições. Os resultados desta seção são da última rodada; não foram escolhidos pelo melhor F1 observado no teste.
+A matriz experimental foi concluída em 30/11/2026: 42 execuções de 25 rodadas, totalizando 1.050 rodadas. Todas passaram pela revalidação de doses, identidades, teste limpo, rodadas, respostas e checkpoints. Os hashes de código e de partição foram iguais entre as condições. Os resultados desta seção são da última rodada; não foram escolhidos pelo melhor F1 observado no teste.
 
 Os testes de funcionamento e pilotos foram preservados separadamente e não entram nas médias desta matriz. Não foram incorporados números de outros datasets ou do artigo-base. Os arquivos brutos e as diferenças pareadas são processados por \texttt{analisar\_matriz.py}; os CSVs incluem valores por execução, curvas, métricas por classe e resumo por condição.
 
@@ -32,7 +32,7 @@ Mediana & 600/3 & $93.2967\pm0.0929$ & 0.932146 & 0.1762 & -0.0167 \\
 \end{tabular}
 \end{table}
 
-A Tabela~\ref{tab:resultados} mostra acurácia média limpa de 93,3200\% no FedAvg e 93,3133\% na mediana. Nos cenários atacados, as médias variaram de 93,2633\% a 93,3300\%. A maior redução média contra controle limpo pareado ocorreu no FedAvg com dose 600 distribuída entre três adversários: $-0,0567$ ponto percentual, com F1 macro médio de 0,931807 contra 0,932378 no controle. O efeito é pequeno neste regime; não se observou colapso da classificação. A redução de 0,0567 ponto percentual é uma diferença absoluta, não uma queda de 5,67\%. Ela equivale, em média, a aproximadamente 5,67 erros adicionais por teste de 10.000 exemplos nas três repetições dessa condição.
+A Tabela~\ref{tab:resultados} mostra acurácia média limpa de 93,3200\% no FedAvg e 93,3133\% na mediana. Nos cenários atacados, as médias variaram de 93,2633\% a 93,3300\%. A maior redução média contra o controle limpo pareado ocorreu no FedAvg com dose 600 distribuída entre três adversários: $-0,0567$ ponto percentual, com F1 macro médio de 0,931807 contra 0,932378 no controle. O efeito é pequeno neste regime; não se observou colapso da classificação. A redução de 0,0567 ponto percentual é uma diferença absoluta, não uma queda de 5,67\%. Ela equivale, em média, a aproximadamente 5,67 erros adicionais por teste de 10.000 exemplos nas três repetições dessa condição.
 
 Em todas as 36 execuções atacadas, a taxa final de confusão $1\rightarrow7$ foi $2/1135$, aproximadamente 0,1762\%. Nos controles, foram um ou dois erros no FedAvg e dois na mediana. O FedAvg limpo apresentou média de 0,1468\% de confusão alvo; o incremento médio nas condições atacadas foi aproximadamente 0,0294 ponto percentual, equivalente a um terço de erro adicional por repetição. Na mediana, controle e ataques tiveram a mesma taxa final. Essas comparações descrevem contagens pequenas e não estabelecem significância estatística. A taxa baixa não decorre de ausência de alteração de rótulos: as auditorias confirmaram 300 ou 600 modificações efetivas nos clientes designados. Contudo, aplicar corrupção não assegura que o modelo global execute a confusão desejada em dados de teste limpos.
 

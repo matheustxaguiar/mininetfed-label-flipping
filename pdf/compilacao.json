@@ -1,6 +1,11 @@
 {
-  "status": "compiled",
-  "pages": 15,
-  "source_tex_sha256": "85507b5b5cb63b8abcca21690fa8d66ce2151157c0b40ba244f92ceaa4737128",
-  "note": "Três DOIs/URLs incorporados; hardware/versões consolidados; notas administrativas removidas do artigo e mantidas no checklist; pico de memória declarado não medido."
+  "status": "compiled_and_visually_checked",
+  "article_pages": 14,
+  "guide_pages": 6,
+  "article": "Artigo_MininetFed2_Atualizado.pdf",
+  "guide": "Resumo_Didatico_MininetFed2.pdf",
+  "source_tex_sha256": "6022779245a7686eba0d069122e42f30a6f4ce114cfabbb923dbc82a39d16885",
+  "article_pdf_sha256": "e9ba74a35c096c27fca8fb4de73f38c984d25aa296772edaef303636c00449ba",
+  "github": "https://github.com/matheustxaguiar/mininetfed-label-flipping",
+  "note": "Estudo concluído; texto de planejamento removido, ameaça corrigida para8clientes e resumo didático criado. Futuras extensões não foram executadas."
 }

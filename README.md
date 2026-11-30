@@ -10,7 +10,7 @@ O repositório contém código-fonte, dependências utilizadas, testes, instruç
 
 Foram executadas **42 condições × 25 rodadas = 1.050 rodadas**: MNIST IID, oito clientes, participação integral, doses globais 300/600, 1/2/3 atacantes, FedAvg/mediana e três repetições, incluindo controles limpos. Maior queda média de acurácia contra controle pareado: **0,0567 ponto percentual**. Nos ataques, ocorreram dois erros 1→7 entre 1.135 testes da classe de origem; controles já apresentavam um ou dois. Não se estabeleceu superioridade uniforme da mediana, equivalência entre agregadores ou robustez geral ao envenenamento.
 
-As doses equivalem a 0,5%/1% do treino total e a 4,45%/8,90% dos exemplos da classe 1. Três repetições e uma partição IID limitam a generalização. Reproduzir as estatísticas não é o mesmo que executar novamente a emulação. O manuscrito é uma versão de trabalho; o GitHub não representa aprovação editorial nem publicação científica.
+As doses equivalem a 0,5%/1% do treino total e a 4,45%/8,90% dos exemplos da classe 1. Três repetições e uma partição IID limitam a generalização. Reproduzir as estatísticas não é o mesmo que executar novamente a emulação. O manuscrito apresenta o estudo experimental concluído e suas limitações.
 
 ## Começar: reproduzir tabelas e figuras sem Docker
 
@@ -114,10 +114,14 @@ Dados baixados, partições preparadas, novos runs, ambientes virtuais e caches 
 
 ## Artigo e licença
 
-[PDF do manuscrito](pdf/Artigo_MininetFed2_Rascunho.pdf) e [fonte LaTeX](artigo/main.tex). Para recompilar com Tectonic ou TeXLive/BibTeX:
+[Artigo atualizado - 14 páginas](pdf/Artigo_MininetFed2_Atualizado.pdf) e [fonte LaTeX](artigo/main.tex). Para recompilar com Tectonic ou TeXLive/BibTeX:
 
 ```bash
 bash scripts/compilar_artigo.sh
 ```
 
 Código sob MIT; componentes de terceiros mantêm suas próprias licenças e créditos. Veja [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e [CITATION.cff](CITATION.cff). A licença do código não é estendida aos datasets e publicações de terceiros.
+
+## Guia didático
+
+[Resumo didático - 6páginas](pdf/Resumo_Didatico_MininetFed2.pdf): explicação dos conceitos, do desenho, dos resultados, da contribuição e das extensões futuras. Para regenerar: `python -m pip install -r requirements-docs.txt` e `python docs/gerar_resumo_didatico.py` (fontesDejaVu emLinux). O guia é separado do artigo e não integra seu limite de páginas.
